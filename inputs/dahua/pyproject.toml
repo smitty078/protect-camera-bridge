@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Dahua, Amcrest, and Lorex input for Protect Camera Bridge"
 license = "MIT"
 requires-python = ">=3.12.4"
-dependencies = ["unifi-cam-proxy>=0.4,<0.5", "amcrest", "httpx"]
+dependencies = ["unifi-cam-proxy>=1.0.0b1,<2", "amcrest", "httpx"]
 
 [project.entry-points."protect_camera_bridge.inputs"]
 amcrest = "protect_camera_input_dahua:DahuaCam"

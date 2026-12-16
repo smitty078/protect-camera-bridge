@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Reolink NVR input for Protect Camera Bridge"
 license = "MIT"
 requires-python = ">=3.12.4"
-dependencies = ["unifi-cam-proxy>=0.4,<0.5", "aiohttp", "yarl"]
+dependencies = ["unifi-cam-proxy>=1.0.0b1,<2", "aiohttp", "yarl"]
 
 [project.entry-points."protect_camera_bridge.inputs"]
 reolink_nvr = "protect_camera_input_reolink_nvr:ReolinkNVRCam"
