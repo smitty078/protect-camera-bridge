@@ -13,7 +13,7 @@ and AI triggers (``GetWhiteLed``) are never touched.
 
 from typing import Optional
 
-from unifi.reolink_ptz import ReolinkPtz
+from .ptz import ReolinkPtz
 
 # Reolink WhiteLed.mode: 0 off, 1 night mode (the camera's own AI/schedule triggers)
 OFF_MODE = 0

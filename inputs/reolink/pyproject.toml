@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "protect-camera-input-reolink"
+version = "0.1.0"
+description = "Reolink input and RTSP controls for Protect Camera Bridge"
+license = "MIT"
+requires-python = ">=3.12.4"
+dependencies = [
+    "unifi-cam-proxy>=0.4,<0.5",
+    "aiohttp",
+    "reolinkapi>=0.4.1",
+    "reolink-aio==0.21.18",
+    "yarl",
+]
+
+[project.entry-points."protect_camera_bridge.inputs"]
+reolink = "protect_camera_input_reolink:Reolink"
+
+[project.entry-points."protect_camera_bridge.rtsp"]
+reolink = "protect_camera_input_reolink.rtsp:RTSPCam"
+
+[tool.setuptools]
+packages = ["protect_camera_input_reolink"]

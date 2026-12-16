@@ -4,6 +4,10 @@ sidebar_position: 4
 
 # Reolink
 
+From the checkout, install the `reolink` command with
+`python -m pip install . ./inputs/reolink`. For Reolink controls with the
+`rtsp` command, install both `./inputs/rtsp` and `./inputs/reolink`.
+
 ## Generic
 
 If your camera model is not listed specifically below, try the following:

@@ -11,8 +11,7 @@ import shlex
 import urllib.parse
 
 import pytest
-
-from unifi.cams.rtsp import RTSPCam
+from protect_camera_input_reolink.rtsp import RTSPCam
 
 PASSWORD = "p@ss$(id)`x`\"'&#+%20"
 # Written raw, as people put them in compose files; ffmpeg accepts these characters.

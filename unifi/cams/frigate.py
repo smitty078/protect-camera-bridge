@@ -11,7 +11,9 @@ from asyncio_mqtt import Client
 from asyncio_mqtt.error import MqttError
 
 from unifi.cams.base import SmartDetectObjectType
-from unifi.cams.rtsp import RTSPCam
+from unifi.cams.rtsp import rtsp_camera_class
+
+RTSPCam = rtsp_camera_class()
 
 
 class FrigateCam(RTSPCam):

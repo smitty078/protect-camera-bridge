@@ -7,9 +7,9 @@ import time
 from unittest.mock import AsyncMock, patch
 
 import pytest
+from protect_camera_input_reolink import Reolink
 
 from unifi.cams.base import UnifiCamBase
-from unifi.cams.reolink import Reolink
 from unifi.cams.rtsp import RTSPCam
 
 FILTER = f" -af {UnifiCamBase.AUDIO_RESYNC_FILTER}"

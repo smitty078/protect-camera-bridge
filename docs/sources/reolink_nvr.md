@@ -4,6 +4,9 @@ sidebar_position: 5
 
 # Reolink NVR
 
+From the checkout, install the bridge and this input with
+`python -m pip install . ./inputs/reolink-nvr`.
+
 ## Options
 
 ```text

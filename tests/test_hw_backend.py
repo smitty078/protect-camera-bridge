@@ -6,8 +6,8 @@ import shlex
 import time
 
 import pytest
+from protect_camera_input_reolink import Reolink
 
-from unifi.cams.reolink import Reolink
 from unifi.cams.rtsp import RTSPCam
 
 

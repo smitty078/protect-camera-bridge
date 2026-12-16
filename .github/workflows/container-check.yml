@@ -6,7 +6,7 @@ on:
       - requirements.txt
       - pyproject.toml
       - unifi/**
-      - deploy/ai-sidecar/**
+      - inputs/**
       - scripts/vaapi-smoke-test.sh
       - .github/workflows/container-check.yml
   workflow_dispatch:
@@ -29,7 +29,8 @@ jobs:
       - name: Check Python, Node, sidecar, and GPU userspace
         run: |
           docker run --rm --entrypoint /bin/sh unifi-cam-proxy:check -ec '
-            python3 -c "from unifi.cams.rtsp import RTSPCam"
+            unifi-cam-proxy --host 127.0.0.1 --cert client.pem rtsp --help | grep -q -- --reolink-ai-host
+            unifi-cam-proxy --host 127.0.0.1 --cert client.pem reolink --help
             python3 -m pip check
             node --version
             node --check /opt/ai-sidecar/index.mjs

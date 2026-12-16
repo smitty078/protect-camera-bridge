@@ -1,9 +1,51 @@
-# Reolink → UniFi Protect Bridge
+# Protect Camera Bridge
 
-Gets a non-Ubiquiti camera into UniFi Protect as a *first-class* citizen.
-It started from [keshavdv/unifi-cam-proxy](https://github.com/keshavdv/unifi-cam-proxy),
-which provides the Protect adoption and streaming groundwork; the Reolink and
-modern-Protect work below was built on top of it here:
+Protect Camera Bridge brings third-party cameras into UniFi Protect. It builds on
+Wouter Steegers's [reolink-unifi-protect](https://github.com/woutersteegers/reolink-unifi-protect)
+and Keshav Varma's original
+[unifi-cam-proxy](https://github.com/keshavdv/unifi-cam-proxy). See [Credits](#credits)
+for the people and projects behind both.
+
+## Camera inputs
+
+| Input | Origin and packaging |
+| --- | --- |
+| Plain RTSP | Inherited from unifi-cam-proxy. Install the RTSP input on its own for generic streams. |
+| Dahua, Amcrest, and Lorex | Inherited from unifi-cam-proxy. These CLI names share one installable input. |
+| Hikvision | Inherited from unifi-cam-proxy. Install separately. |
+| Reolink NVR | Inherited from unifi-cam-proxy. Install separately from the Reolink camera input. |
+| Reolink | The enhanced Reolink integration comes from reolink-unifi-protect. Install it for the `reolink` command or alongside RTSP to use Reolink controls with the `rtsp` command. |
+| Frigate | Inherited from unifi-cam-proxy. Bundled with this release. |
+| Eufy | A new input developed for Protect Camera Bridge. Bundled with this release and requires eufy-sdk from the `beta-0.7.0` line. |
+
+See [installation commands](#optional-camera-inputs) and the
+[Eufy setup guide](docs/sources/eufy.md).
+
+## Protect features contributed upstream
+
+- **Click to Adopt** lets users adopt a proxy camera through the Protect UI.
+  [Merged upstream in #26](https://github.com/woutersteegers/reolink-unifi-protect/pull/26)
+- **Exact frame timing and external detector hooks** let a compatible detector
+  add motion and smart events to any camera input, and let it associate event
+  thumbnails with the frames that triggered them.
+  [Exact-frame timing #32](https://github.com/woutersteegers/reolink-unifi-protect/pull/32),
+  [detector capabilities #27](https://github.com/woutersteegers/reolink-unifi-protect/pull/27),
+  [shared sidecar handling #30](https://github.com/woutersteegers/reolink-unifi-protect/pull/30)
+- **Virtual floodlights** can be adopted alongside a camera and controlled in Protect.
+  [Submitted upstream in #33](https://github.com/woutersteegers/reolink-unifi-protect/pull/33)
+- **Shared fixes** include binding the Protect connection to the camera address,
+  flushing clock-sync output promptly, and cleaning up camera subprocesses on
+  restart and shutdown.
+  [Merged upstream in #28](https://github.com/woutersteegers/reolink-unifi-protect/pull/28),
+  [#29](https://github.com/woutersteegers/reolink-unifi-protect/pull/29), and
+  [#15](https://github.com/woutersteegers/reolink-unifi-protect/pull/15)
+
+The Eufy integration is maintained in Protect Camera Bridge. Changes that
+apply across inputs or benefit Reolink are proposed upstream in focused PRs.
+
+## Reolink and shared Protect features
+
+The upstream Reolink project provides:
 
 - **Native H.265 passthrough** — the camera's 5K HEVC main stream is fed to
   Protect untouched (`-c:v copy`), rewritten on the fly into UniFi's
@@ -20,7 +62,7 @@ modern-Protect work below was built on top of it here:
 - **Clean audio passthrough** (AAC-LC), working microphone, ~1–2 s live-view
   startup, snapshot support without an extra RTSP session.
 
-Developed and verified against a **Reolink Elite Floodlight WiFi**
+Upstream developed and verified this support against a **Reolink Elite Floodlight WiFi**
 (dual-lens 180°, 5120×1552 HEVC) and **UniFi Protect 7.1.87** on a UDM Pro.
 Most of it is general: the H.265 framing, identity emulation, and smart-detect
 event pipeline apply to any RTSP camera; the AI sidecar applies to any recent
@@ -65,8 +107,8 @@ list of options is in [docs/FLAGS.md](docs/FLAGS.md).
 | **Real detection boxes** from the camera's own AI via the bundled Baichuan sidecar, run and supervised by the proxy, opened only while a detection is in progress | `--ai-sidecar`, `--ai-sidecar-profile`, `--ai-sidecar-always-on` | [docs/PROTECT-7.3.md](docs/PROTECT-7.3.md) |
 | **PTZ**: Protect's joystick and zoom drive the camera, **Home View** returns to a camera preset | `--ptz`, `--ptz-home-preset` | [docs/PROTECT-7.3.md](docs/PROTECT-7.3.md) |
 | **Spotlight**: Protect's light action switches the Reolink's white LED on for the requested time | `--spotlight`, `--spotlight-brightness`, `--spotlight-default-seconds` | [docs/PROTECT-7.3.md](docs/PROTECT-7.3.md) |
-| **Image settings sync**: brightness, contrast, saturation, hue, sharpness, denoise, mirror/flip and WDR changed in Protect are written to the camera | `--reolink-isp` | `unifi/reolink_isp.py` |
-| **Remote reboot**: Protect's "restart camera" also reboots the Reolink (5 minute cooldown) | `--reolink-reboot` | `unifi/cams/rtsp.py` |
+| **Image settings sync**: brightness, contrast, saturation, hue, sharpness, denoise, mirror/flip and WDR changed in Protect are written to the camera | `--reolink-isp` | `inputs/reolink/protect_camera_input_reolink/isp.py` |
+| **Remote reboot**: Protect's "restart camera" also reboots the Reolink (5 minute cooldown) | `--reolink-reboot` | `inputs/reolink/protect_camera_input_reolink/rtsp.py` |
 | **One image for everything** (doorbells and plain cameras differ only in flags), Node and the sidecar included | | `Dockerfile.vaapi` |
 
 ## Tested with
@@ -90,7 +132,7 @@ Known gaps, so nobody assumes more than was checked:
   mirror/flip direction is unconfirmed.
 - Boxes are on the **main** stream on the doorbells and the **sub** stream on the Floodlight; other models are
   unverified, and the sidecar costs about 4.5 Mbit/s while a doorbell's main stream is open.
-- Only the `rtsp` source has the smart-detection bridge.
+- Use the `rtsp` command with the Reolink input installed for Reolink's on-camera smart detections.
 
 ## Architecture
 
@@ -115,10 +157,36 @@ Three moving parts, all in this repo:
 | Component | What it does |
 |---|---|
 | `unifi/` (the proxy) | Speaks `ubnt_avclient` to Protect: adoption, identity, streams, events. New modules: `hevc_flv.py` (UniFi HEVC framing), reworked `clock_sync.py` (wall-clock trailers). |
-| `deploy/ai-sidecar/` | Small Node service that subscribes to the camera's detection rectangles over the Baichuan protocol ([nodelink-js](https://github.com/apocaliss92/nodelink-js) for transport, own TLV decoder) and streams them to the proxy. Runs standalone (always on) or, with `--ai-sidecar`, inside the proxy image under the proxy's supervision (on demand). |
+| `inputs/reolink/sidecar/` | Small Node service that subscribes to the camera's detection rectangles over the Baichuan protocol ([nodelink-js](https://github.com/apocaliss92/nodelink-js) for transport, own TLV decoder) and streams them to the proxy. Runs standalone (always on) or, with `--ai-sidecar`, inside the proxy image under the proxy's supervision (on demand). |
 | `deploy/docker-compose.yml` | The reference deployment wiring it all together. |
 
-## Quickstart
+## Eufy setup
+
+See the [Eufy input guide](docs/sources/eufy.md) for interactive SDK sign-in,
+streaming, and paired floodlight setup.
+
+## Optional camera inputs
+
+Install the preferred input into the same Python environment as the proxy.
+From this checkout, run one of these commands:
+
+| Input | Install command |
+| --- | --- |
+| Dahua, Amcrest, or Lorex | `python -m pip install . ./inputs/dahua` |
+| Hikvision | `python -m pip install . ./inputs/hikvision` |
+| Plain RTSP | `python -m pip install . ./inputs/rtsp` |
+| Reolink | `python -m pip install . ./inputs/reolink` |
+| Reolink NVR | `python -m pip install . ./inputs/reolink-nvr` |
+
+The main help lists the available inputs. The `rtsp` command works on its
+own for generic streams, and `reolink` works on its own for cameras configured
+with a username, password, and stream profiles. For existing `rtsp` or
+`frigate` commands that use Reolink options such as `--reolink-ai-host`,
+add the Reolink package. To use Reolink features through the `rtsp` command,
+install both with `python -m pip install . ./inputs/rtsp ./inputs/reolink`.
+The supplied Dockerfiles include both packages.
+
+## Reolink quickstart
 
 Requirements:
 
@@ -130,8 +198,8 @@ Requirements:
 - Reolink camera with RTSP enabled.
 
 ```bash
-git clone https://github.com/woutersteegers/reolink-unifi-protect.git
-cd reolink-unifi-protect/deploy
+git clone https://github.com/smitty078/protect-camera-bridge.git
+cd protect-camera-bridge/deploy
 
 # 1. Client certificate (the proxy authenticates to Protect with it)
 openssl ecparam -out /tmp/pk.key -name prime256v1 -genkey -noout
@@ -162,6 +230,36 @@ detection zone and enable the detection types you want.
 change any of those flags later, remove the camera in Protect, put a fresh
 adoption token in `.env`, and `docker compose up -d --force-recreate`.
 
+### Camera capabilities
+
+Use `--camera-features JSON` before the camera subcommand to override the
+hardware capabilities advertised during adoption. Omitted fields use the
+camera adapter's defaults. For example, a camera without orientation or
+shutter controls can supply:
+
+```json
+{"horizontalFlip": false, "verticalFlip": false, "accelerometer": false, "shutterModes": []}
+```
+
+Other supported boolean fields are `microphone`, `speaker`, `hdr`, `wdr`,
+`hallwayMode`, `infrared`, `privacyMask`, `ptz`, `spotlight`, and `doorbell`.
+Overrides describe the camera to Protect and do not implement the controls.
+Protect may keep displaying controls mandated by its camera profile.
+
+Set `--detector-capabilities-port PORT` before the camera subcommand to
+read detection capabilities from `http://127.0.0.1:PORT/capabilities`.
+The detector returns a JSON object with a boolean `motion` and an
+`objectTypes` list containing any of `person`, `vehicle`, and `animal`.
+The proxy keeps the camera's defaults if the endpoint is unavailable
+or the response is invalid, and checks again on the next handshake.
+Audio detections stay disabled.
+
+For example, a detector that supplies motion zones and vehicle detections
+can return `{"motion": true, "objectTypes": ["vehicle"]}`. An explicit
+`false` for motion or an empty list of object types disables the respective
+advertisement. This exchange describes the detector's capabilities during
+the handshake.
+
 ### Protect source address
 
 On a host with multiple addresses, set `--ip CAMERA_IP --bind-source`
@@ -172,11 +270,21 @@ operating system chooses the source address for each connection.
 
 ### Click to Adopt
 
+Inputs with a writable light can also offer a
+[separately adopted floodlight](docs/PROTECT-7.3.md#virtual-protect-floodlight)
+for Protect's manual live-view control.
+
 For a native camera profile, pass `--click-to-adopt /path/to/token` before the
 camera subcommand in place of `--token`. Supply a stable, unique `--mac`,
 a locally assigned IPv4 address in `--ip`, and the native model's
-`--sysid` and `--platform`. Keep that MAC and the same `--cert` on restart.
-The token directory must already exist and be writable by the proxy.
+`--sysid` and `--platform`. Point `--cert` at a persistent PEM path. If
+both the PEM and saved token are absent, the proxy creates a private
+key and a self-signed certificate with the listener IP in its SAN. The
+certificate uses the validity window observed on native cameras,
+January 1, 2000 through December 7, 2099 UTC. An existing PEM is reused.
+Keep the MAC, PEM and token together on restarts. The PEM and token
+directories must already exist and be writable by the proxy when creating
+credentials.
 
 For initial adoption, allow Protect's UDP discovery probes on port 10001
 and HTTPS on TCP port 443 at the proxy's camera address. Restrict that
@@ -189,6 +297,9 @@ Choose one adoption mode per camera. Use `--token` to supply a token you
 already have, or use `--click-to-adopt` to wait for Protect and save the
 issued token. A valid saved token lets the proxy connect directly on
 subsequent starts.
+
+For an adopted proxy with a short-lived certificate, see
+[In-place certificate recovery](docs/CERTIFICATE-RECOVERY.md).
 
 ## Notable flags added here
 
@@ -251,27 +362,30 @@ The genuinely novel reverse-engineering is written up in
   YOLO-World-generation firmware the widely-assumed `type1`/`type2` TLV
   semantics are **reversed** — `type2` is the per-object class.
 
-## Other camera sources
-
-Upstream's other sources (Amcrest, Dahua, Hikvision, Frigate, Reolink NVR,
-generic RTSP) are still present and benefit from the identity/codec work —
-see [`docs/sources/`](docs/sources) for their per-source options. The
-smart-detection bridge is currently wired into the `rtsp` source.
-
 ## Credits
 
-The camera emulation, codec and Baichuan work was written for this repository.
-The doorbell, push-event and talkback additions were written by
-andy83-projects together with Claude (Anthropic) and merged in from that fork.
-
-- [keshavdv/unifi-cam-proxy](https://github.com/keshavdv/unifi-cam-proxy) —
-  the original proxy this project started from (MIT).
-- [apocaliss92/nodelink-js](https://github.com/apocaliss92/nodelink-js) —
-  Baichuan protocol transport, and the detection-TLV walker our decoder
-  is derived from.
+- [Keshav Varma and the unifi-cam-proxy contributors](https://github.com/keshavdv/unifi-cam-proxy)
+  created the original MIT-licensed proxy, including Protect adoption,
+  streaming, and the original camera inputs.
+- [Wouter Steegers and the reolink-unifi-protect contributors](https://github.com/woutersteegers/reolink-unifi-protect)
+  built the direct upstream project, including Reolink camera support,
+  Protect camera identity emulation, native H.265 passthrough, and Baichuan
+  smart detections. See the [upstream credits](https://github.com/woutersteegers/reolink-unifi-protect#credits)
+  and [upstream contributors](https://github.com/woutersteegers/reolink-unifi-protect/graphs/contributors).
+- [Andy Drag (@andy83-projects)](https://github.com/andy83-projects), with
+  Claude (Anthropic), contributed doorbell, push-event, and talkback work.
+  Andy's fork also contributed PTZ, spotlight, Protect event schema fixes,
+  and AMD VA-API support. [Upstream merge #9](https://github.com/woutersteegers/reolink-unifi-protect/pull/9)
+- [@jikdoc](https://github.com/jikdoc) contributed snapshot, push-event, and
+  credential fixes, the Debian runtime upgrade, and audio/scaling controls.
+- [apocaliss92/nodelink-js](https://github.com/apocaliss92/nodelink-js)
+  provides the Baichuan transport and the TLV walker that informed the
+  detection decoder.
 - The redalert unifi-cam-proxy fork's wire-format captures and
-  [unifi-rtsp-converter](https://github.com/MicahZoltu/unifi-rtsp-converter)'s
-  decompiled-Protect research, which informed the ingest analysis.
+  [Micah Zoltu's unifi-rtsp-converter](https://github.com/MicahZoltu/unifi-rtsp-converter)
+  informed the Protect ingest work.
+- [mega-yfue/eufy-sdk and its contributors](https://github.com/mega-yfue/eufy-sdk)
+  provide the SDK used by the Eufy input.
 
 ## License
 

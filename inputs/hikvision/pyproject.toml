@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "protect-camera-input-hikvision"
+version = "0.1.0"
+description = "Hikvision input for Protect Camera Bridge"
+license = "MIT"
+requires-python = ">=3.12.4"
+dependencies = ["unifi-cam-proxy>=0.4,<0.5", "hikvisionapi>=0.3.2", "httpx", "xmltodict"]
+
+[project.entry-points."protect_camera_bridge.inputs"]
+hikvision = "protect_camera_input_hikvision:HikvisionCam"

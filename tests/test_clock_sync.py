@@ -11,7 +11,7 @@ import types
 
 import pytest
 
-from unifi import clock_sync
+from unifi import clock_sync, eufy_recording_clock
 from unifi.clock_sync import TrailerClock
 
 AUDIO_STEP = 0.032  # one AAC frame at 32 kHz
@@ -334,3 +334,68 @@ def test_timestamp_restart_sends_a_marker_at_once(monkeypatch):
     marker, _ = pairs[0]
     wall = amf_number(marker["payload"], "wallClock") / 1000
     assert wall == pytest.approx(START + arrivals[10], abs=0.0002)
+
+
+def test_only_genuine_producer_time_reaches_the_recording_clock():
+    def reference_box(pts, capture_ms):
+        ntp = ((2_208_988_800_000 + capture_ms) << 32) // 1000
+        return struct.pack(">I4sIIQq", 32, b"prft", 0x01000018, 1, ntp, pts)
+
+    reported = []
+    timing = clock_sync.FrameTiming(
+        lambda capture, wall: reported.append((capture, wall))
+    )
+    producer = io.BytesIO(
+        reference_box(0, 1_000) + reference_box(67, 1_067) + reference_box(134, 1_134)
+    )
+    packets = io.BytesIO(
+        b"#tb 0: 1/90000\n"
+        b"0, 6030, 6030, 0, 6, 0x0\n"
+        b"0, 12060, 12060, 0, 6, 0x0, S=1, Producer Reference Time, 16, 0x1\n"
+    )
+    timing.read(producer, eufy_recording_clock.producer_times, "capture")
+    timing.add(67, "wall", 2000)
+    timing.add(134, "wall", 2067)
+    assert reported == []
+
+    timing.read(packets, eufy_recording_clock.packet_references, "reference")
+    assert reported == [(1_134_000, 2067)]
+
+
+def test_source_clock_survives_a_relay_timestamp_reset(monkeypatch):
+    def capture(locally_zeroed_at):
+        absolute_base = START * 1000 + locally_zeroed_at
+        metadata = clock_sync.FLVObject()
+        metadata["streamName"] = "garage-fixture"
+        frames = [clock_sync.create_script_tag("onMetaData", metadata, 0)]
+        frames += [
+            flv_tag(9, pts - locally_zeroed_at, b"\x17\x01" + bytes(8))
+            for pts in (3000, 4000)
+        ]
+        source = io.BytesIO(
+            b"FLV\x01\x05\x00\x00\x00\x09" + bytes(4) + b"".join(frames)
+        )
+        output = io.BytesIO()
+        monkeypatch.setattr(clock_sync, "write", output.write)
+
+        class Timing:
+            @property
+            def source_base_ms(self):
+                # Protect can associate the socket with its ingest point even
+                # before timing is ready and the relay can emit video frames.
+                [first] = read_stream(output.getvalue())
+                assert first["payload"].startswith(b"\x02\x00\x0aonMetaData")
+                assert b"garage-fixture" in first["payload"]
+                return int(absolute_base)
+
+        clock_sync.stream(source=source, capture_timing=Timing())
+        tags = read_stream(output.getvalue())
+        assert [tag["type"] for tag in tags] == [18, 18, 18, 9, 9]
+        marker = tags[1]
+        assert b"onClockSync" in marker["payload"]
+        anchor = amf_number(marker["payload"], "wallClock") - amf_number(
+            marker["payload"], "streamClock"
+        )
+        return [anchor + t["seconds"] * 1000 for t in tags if t["type"] == 9]
+
+    assert capture(0) == capture(3000) == [START * 1000 + 3000, START * 1000 + 4000]

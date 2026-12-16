@@ -14,9 +14,9 @@ import time
 import types
 
 import pytest
+from protect_camera_input_reolink.rtsp import RTSPCam
 
 from unifi.cams.base import SmartDetectObjectType
-from unifi.cams.rtsp import RTSPCam
 
 
 @pytest.fixture

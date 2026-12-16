@@ -4,6 +4,9 @@ sidebar_position: 3
 
 # Dahua/Lorex
 
+From the checkout, install the bridge and this input with
+`python -m pip install . ./inputs/dahua`.
+
 ## Options
 
 ```text

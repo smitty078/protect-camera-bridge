@@ -14,10 +14,9 @@ import urllib.parse
 
 import pytest
 from aiohttp import web
-
-from unifi.cams.rtsp import RTSPCam
-from unifi.reolink_isp import ReolinkIsp
-from unifi.reolink_ptz import ReolinkPtz
+from protect_camera_input_reolink.isp import ReolinkIsp
+from protect_camera_input_reolink.ptz import ReolinkPtz
+from protect_camera_input_reolink.rtsp import RTSPCam
 
 LOG = logging.getLogger("test")
 JPEG = b"\xff\xd8\xff\xe0fake-jpeg\xff\xd9"

@@ -4,8 +4,8 @@ import argparse
 import asyncio
 import logging
 
-from unifi.cams.rtsp import RTSPCam
-from unifi.reolink_isp import ReolinkIsp, plan_changes, scale
+from protect_camera_input_reolink.isp import ReolinkIsp, plan_changes, scale
+from protect_camera_input_reolink.rtsp import RTSPCam
 
 LOG = logging.getLogger("test")
 

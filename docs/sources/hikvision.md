@@ -4,6 +4,9 @@ sidebar_position: 3
 
 # Hikvision
 
+From the checkout, install the bridge and this input with
+`python -m pip install . ./inputs/hikvision`.
+
 ## Generic
 
 If your camera model is not listed specifically below, try the following:

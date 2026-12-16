@@ -127,8 +127,8 @@ simultaneously in frame. This is worth upstreaming to
 [nodelink-js](https://github.com/apocaliss92/nodelink-js) as a
 firmware-generation switch.
 
-`deploy/ai-sidecar/decode.mjs` implements the copy-preserving decoder;
-`deploy/ai-sidecar/index.mjs` maps groups to typed, normalized boxes and
+`inputs/reolink/sidecar/decode.mjs` implements the copy-preserving decoder;
+`inputs/reolink/sidecar/index.mjs` maps groups to typed, normalized boxes and
 heartbeats them to the proxy (including empty reports, so the proxy can time
 events out without polling).
 

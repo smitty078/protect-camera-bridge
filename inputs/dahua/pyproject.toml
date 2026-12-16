@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "protect-camera-input-dahua"
+version = "0.1.0"
+description = "Dahua, Amcrest, and Lorex input for Protect Camera Bridge"
+license = "MIT"
+requires-python = ">=3.12.4"
+dependencies = ["unifi-cam-proxy>=0.4,<0.5", "amcrest", "httpx"]
+
+[project.entry-points."protect_camera_bridge.inputs"]
+amcrest = "protect_camera_input_dahua:DahuaCam"
+dahua = "protect_camera_input_dahua:DahuaCam"
+lorex = "protect_camera_input_dahua:DahuaCam"

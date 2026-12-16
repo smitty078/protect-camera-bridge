@@ -1,4 +1,4 @@
-from unifi.cams.rtsp import jpeg_size
+from unifi.cams.base import jpeg_size
 
 
 def sof(width, height, marker=0xC0):

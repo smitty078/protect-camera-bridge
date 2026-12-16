@@ -1,0 +1,14 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "protect-camera-input-rtsp"
+version = "0.1.0"
+description = "RTSP input for Protect Camera Bridge"
+license = "MIT"
+requires-python = ">=3.12.4"
+dependencies = ["unifi-cam-proxy>=0.4,<0.5"]
+
+[project.entry-points."protect_camera_bridge.inputs"]
+rtsp = "protect_camera_input_rtsp:RTSPCam"

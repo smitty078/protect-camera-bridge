@@ -12,10 +12,9 @@ import asyncio
 import logging
 
 import aiohttp
-
-from unifi.cams.rtsp import RTSPCam
-from unifi.reolink_light import ReolinkLight
-from unifi.reolink_ptz import ReolinkPtz, plan_move
+from protect_camera_input_reolink.light import ReolinkLight
+from protect_camera_input_reolink.ptz import ReolinkPtz, plan_move
+from protect_camera_input_reolink.rtsp import RTSPCam
 
 LOG = logging.getLogger("test")
 
@@ -63,7 +62,7 @@ def test_zoom_direction_is_the_opposite_of_the_official_docs_naming():
 
 
 def test_speed_scales_from_the_strongest_axis():
-    from unifi.reolink_ptz import MAX_SPEED
+    from protect_camera_input_reolink.ptz import MAX_SPEED
 
     assert plan_move(1000, 0, 0)[1] == MAX_SPEED
     assert plan_move(500, 0, 0)[1] == round(MAX_SPEED / 2)
