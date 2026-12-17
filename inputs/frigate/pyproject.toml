@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "protect-camera-input-frigate"
+version = "0.1.0"
+description = "Frigate RTSP and MQTT input for Protect Camera Bridge"
+license = "MIT"
+requires-python = ">=3.12.4"
+dependencies = [
+    "protect-camera-bridge>=1.0.0b2,<2",
+    "asyncio-mqtt",
+    "backoff",
+    "paho-mqtt<2", # asyncio-mqtt still calls message_retry_set, removed in Paho 2.
+]
+
+[project.entry-points."protect_camera_bridge.inputs"]
+frigate = "protect_camera_input_frigate:FrigateCam"

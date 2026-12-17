@@ -4,10 +4,6 @@ import argparse
 from importlib.metadata import EntryPoint, entry_points
 
 INPUT_GROUP = "protect_camera_bridge.inputs"
-BUNDLED_INPUTS = {
-    "eufy": "unifi.cams.eufy:EufyCam",
-    "frigate": "unifi.cams.frigate:FrigateCam",
-}
 
 
 class CameraInputParser(argparse.ArgumentParser):
@@ -27,10 +23,7 @@ class CameraInputParser(argparse.ArgumentParser):
 
 
 def add_input_parsers(parser):
-    inputs = {
-        name: EntryPoint(name, target, INPUT_GROUP)
-        for name, target in BUNDLED_INPUTS.items()
-    }
+    inputs = {}
     for entry in entry_points(group=INPUT_GROUP):
         if entry.name in inputs:
             parser.error(f"Multiple camera inputs registered as {entry.name!r}")

@@ -5,13 +5,13 @@ from unittest.mock import AsyncMock, Mock
 import pytest
 from aiohttp import web
 from aiohttp.test_utils import TestServer
+from protect_camera_input_frigate import FrigateCam
 
 from unifi.camera_features import (
     fetch_detector_features,
     parse_camera_features,
     parse_detector_capabilities_port,
 )
-from unifi.cams.frigate import FrigateCam
 from unifi.cams.rtsp import RTSPCam
 from unifi.main import parse_args
 

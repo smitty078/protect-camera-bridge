@@ -4,6 +4,10 @@ sidebar_position: 2
 
 # Frigate
 
+From the checkout, run `python -m pip install . ./inputs/frigate`. This input
+provides the `frigate` command and includes its own MQTT dependencies. Install
+the Reolink input alongside it if you use Reolink-specific options.
+
 If your camera model is not listed specifically below, try the following:
 
 - [x] Supports full time recording

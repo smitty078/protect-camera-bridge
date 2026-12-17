@@ -15,8 +15,8 @@ for the people and projects behind both.
 | Hikvision | Inherited from unifi-cam-proxy. Install separately. |
 | Reolink NVR | Inherited from unifi-cam-proxy. Install separately from the Reolink camera input. |
 | Reolink | The enhanced Reolink integration comes from reolink-unifi-protect. Install it for the `reolink` command or alongside RTSP to use Reolink controls with the `rtsp` command. |
-| Frigate | Inherited from unifi-cam-proxy. Bundled with this release. |
-| Eufy | A new input developed for Protect Camera Bridge. Bundled with this release and requires eufy-sdk from the `beta-0.7.0` line. |
+| Frigate | Inherited from unifi-cam-proxy. Install separately for MQTT events from Frigate. |
+| Eufy | A new input developed for Protect Camera Bridge. Install separately. Requires eufy-sdk from the `beta-0.7.0` line. |
 
 See [installation commands](#optional-camera-inputs) and the
 [Eufy setup guide](docs/sources/eufy.md).
@@ -175,15 +175,17 @@ provide that command.
 ### Install from wheels
 
 Put the bridge wheel and the desired input wheels in the same directory.
-For 1.0 beta 1 with plain RTSP, run this from the parent of `wheels/`:
+For 1.0 beta 2 with plain RTSP, run this from the parent of `wheels/`:
 
 ```sh
-python -m pip install --find-links ./wheels 'protect-camera-bridge==1.0.0b1' protect-camera-input-rtsp
+python -m pip install --find-links ./wheels 'protect-camera-bridge==1.0.0b2' protect-camera-input-rtsp
 ```
 
 Replace or add input packages as needed. The other wheel names are
-`protect-camera-input-dahua`, `protect-camera-input-hikvision`,
+`protect-camera-input-dahua`, `protect-camera-input-eufy`,
+`protect-camera-input-frigate`, `protect-camera-input-hikvision`,
 `protect-camera-input-reolink`, and `protect-camera-input-reolink-nvr`.
+The Eufy and Frigate wheels require bridge 1.0 beta 2 or newer.
 
 ### Install from a source checkout
 
@@ -193,6 +195,8 @@ From this checkout, run one of these commands:
 | Input | Install command |
 | --- | --- |
 | Dahua, Amcrest, or Lorex | `python -m pip install . ./inputs/dahua` |
+| Eufy | `python -m pip install . ./inputs/eufy` |
+| Frigate | `python -m pip install . ./inputs/frigate` |
 | Hikvision | `python -m pip install . ./inputs/hikvision` |
 | Plain RTSP | `python -m pip install . ./inputs/rtsp` |
 | Reolink | `python -m pip install . ./inputs/reolink` |
@@ -204,7 +208,7 @@ with a username, password, and stream profiles. For existing `rtsp` or
 `frigate` commands that use Reolink options such as `--reolink-ai-host`,
 add the Reolink package. To use Reolink features through the `rtsp` command,
 install both with `python -m pip install . ./inputs/rtsp ./inputs/reolink`.
-The supplied Dockerfiles include both packages.
+The supplied Dockerfiles install RTSP, Reolink, Frigate, and Eufy.
 
 ## Reolink quickstart
 

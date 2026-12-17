@@ -13,8 +13,7 @@ from urllib.parse import urlsplit
 
 import av
 import pytest
-
-from unifi.cams.eufy import (
+from protect_camera_input_eufy import (
     CLOCK,
     MediaFrame,
     QualityStreams,
@@ -61,7 +60,7 @@ def test_eufy_delivery_buffer_grows_to_next_25_ms():
             "-e",
             """
 import assert from "node:assert/strict";
-import { FramePacer, TICKS_PER_MS } from "./unifi/cams/eufy/adapter.mjs";
+import { FramePacer, TICKS_PER_MS } from "./inputs/eufy/protect_camera_input_eufy/sdk/adapter.mjs";
 
 let now = 1000;
 Object.defineProperty(globalThis, "performance", { value: { now: () => now } });
@@ -101,7 +100,7 @@ assert.equal(newSession.bufferMs, 200);
 
 @pytest.mark.asyncio
 async def test_recovery_reuses_the_advertised_port(tmp_path, monkeypatch):
-    from unifi.cams import eufy
+    import protect_camera_input_eufy as eufy
 
     for file in ("camera-id", "eufy-session.json"):
         (tmp_path / file).touch()
@@ -644,7 +643,7 @@ with patch("ssl.SSLContext.load_cert_chain"):
     ("published", "has_url"), [(True, True), (True, False), (False, True)]
 )
 async def test_selects_native_rtsp_only_if_published(tmp_path, published, has_url):
-    from unifi.cams import eufy
+    import protect_camera_input_eufy as eufy
 
     url = "rtsp://fixture/native"
     (tmp_path / "camera-id").write_text("fixture")
@@ -692,10 +691,10 @@ export class EufyMega extends EventEmitter {
 
 
 def test_sender_report_maps_reconnected_tracks_to_one_capture_clock(monkeypatch):
-    from unifi.cams.eufy import NTP_EPOCH
+    from protect_camera_input_eufy import NTP_EPOCH
 
     monkeypatch.setattr(
-        "unifi.cams.eufy.time.time_ns", lambda: 1_700_000_000_000_000_000
+        "protect_camera_input_eufy.time.time_ns", lambda: 1_700_000_000_000_000_000
     )
     server = RtspServer(None)
     server.reference_time((1 << 33) - 90000)
@@ -731,7 +730,7 @@ async def test_eufy_camera_passes_discovered_video_settings(
     import argparse
     from contextlib import asynccontextmanager
 
-    from unifi.cams.eufy import EufyCam
+    from protect_camera_input_eufy import EufyCam
 
     @asynccontextmanager
     async def managed_input(args, configure_video):
@@ -739,8 +738,8 @@ async def test_eufy_camera_passes_discovered_video_settings(
         configure_video("hevc", 30, (size, (640, 360)))
         yield [f"rtsp://127.0.0.1:{args.port}/{tier}" for tier in ("high", "low")]
 
-    monkeypatch.setattr("unifi.cams.eufy.which", lambda _: "fixture")
-    monkeypatch.setattr("unifi.cams.eufy.managed_input", managed_input)
+    monkeypatch.setattr("protect_camera_input_eufy.which", lambda _: "fixture")
+    monkeypatch.setattr("protect_camera_input_eufy.managed_input", managed_input)
     parser = argparse.ArgumentParser()
     EufyCam.add_parser(parser)
     args = parser.parse_args(

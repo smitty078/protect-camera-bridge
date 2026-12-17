@@ -31,6 +31,9 @@ jobs:
           docker run --rm --entrypoint /bin/sh unifi-cam-proxy:check -ec '
             unifi-cam-proxy --host 127.0.0.1 --cert client.pem rtsp --help | grep -q -- --reolink-ai-host
             unifi-cam-proxy --host 127.0.0.1 --cert client.pem reolink --help
+            unifi-cam-proxy --host 127.0.0.1 --cert client.pem frigate --help | grep -q -- --mqtt-host
+            unifi-cam-proxy --host 127.0.0.1 --cert client.pem eufy --help | grep -q -- --eufy-state-dir
+            unifi-eufy-auth --help | grep -q -- --state-dir
             python3 -m pip check
             node --version
             node --check /opt/ai-sidecar/index.mjs

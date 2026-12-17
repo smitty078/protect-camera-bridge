@@ -52,7 +52,8 @@ def test_help_lists_inputs_without_importing_them(monkeypatch, capsys):
 
 def test_duplicate_input_names_are_rejected(monkeypatch, capsys):
     entry = SimpleNamespace(name="eufy", load=Mock())
-    monkeypatch.setattr(inputs, "entry_points", lambda **_: [entry])
+    duplicate = SimpleNamespace(name="eufy", load=Mock())
+    monkeypatch.setattr(inputs, "entry_points", lambda **_: [entry, duplicate])
 
     with pytest.raises(SystemExit, match="2"):
         parse_args(["--help"])

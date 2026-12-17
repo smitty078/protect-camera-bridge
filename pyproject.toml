@@ -32,7 +32,6 @@ keywords = [
 
 
 [project.optional-dependencies]
-eufy = ["av"]
 test = [
     "av",
     "pytest",
@@ -49,7 +48,6 @@ all = ["protect-camera-bridge[test]"]
 
 [project.scripts]
 unifi-cam-proxy = "unifi.main:main"
-unifi-eufy-auth = "unifi.cams.eufy:auth_main"
 
 
 [tool.setuptools]
@@ -57,10 +55,6 @@ package-dir = { "unifi" = "unifi" }
 
 [tool.setuptools.packages.find]
 include = ["unifi", "unifi.*"]
-
-[tool.setuptools.package-data]
-"unifi.cams" = ["eufy/*.mjs"]
-
 
 [tool.setuptools.dynamic]
 dependencies = {file = ["requirements.txt"]}

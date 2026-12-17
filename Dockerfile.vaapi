@@ -48,7 +48,7 @@ RUN pip install -U pip wheel setuptools maturin \
     && pip install -r requirements.txt
 
 COPY . .
-RUN pip install . ./inputs/rtsp ./inputs/reolink
+RUN pip install . ./inputs/rtsp ./inputs/reolink ./inputs/frigate ./inputs/eufy
 
 COPY --from=sidecar /usr/local/bin/node /usr/local/bin/node
 COPY --from=sidecar /opt/ai-sidecar /opt/ai-sidecar

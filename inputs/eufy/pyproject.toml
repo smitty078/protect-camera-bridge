@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "protect-camera-input-eufy"
+version = "0.1.0"
+description = "Eufy input and interactive SDK sign-in for Protect Camera Bridge"
+license = "MIT"
+requires-python = ">=3.12.4"
+dependencies = ["protect-camera-bridge>=1.0.0b2,<2", "av"]
+
+[project.entry-points."protect_camera_bridge.inputs"]
+eufy = "protect_camera_input_eufy:EufyCam"
+
+[project.scripts]
+unifi-eufy-auth = "protect_camera_input_eufy:auth_main"
+
+[tool.setuptools]
+packages = ["protect_camera_input_eufy"]
+
+[tool.setuptools.package-data]
+protect_camera_input_eufy = ["sdk/*.mjs"]

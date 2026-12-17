@@ -5,7 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import test from "node:test";
 
-import { authenticate } from "../unifi/cams/eufy/authenticate.mjs";
+import { authenticate } from "../inputs/eufy/protect_camera_input_eufy/sdk/authenticate.mjs";
 
 const freshSession = { accountUserId: "account", openudid: "device", countryCode: "US" };
 

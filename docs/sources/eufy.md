@@ -1,6 +1,6 @@
 # Eufy input
 
-The Eufy input requires Python dependencies from `.[eufy]`, FFmpeg, Node.js
+The Eufy input requires `protect-camera-input-eufy`, FFmpeg, Node.js
 24.5.0 or newer, and [eufy-sdk](https://github.com/mega-yfue/eufy-sdk) from the
 `beta-0.7.0` branch. Use a published `0.7.0-beta.*` build of the SDK. Install
 it into a directory you control and pass the SDK entry point to both
@@ -9,12 +9,12 @@ authentication and the proxy.
 From the Protect Camera Bridge checkout:
 
 ```sh
-python -m pip install '.[eufy]'
+python -m pip install . ./inputs/eufy
 npm install --prefix "$HOME/.local/share/protect-camera-bridge/eufy-sdk" @mega-yfue/eufy-sdk@0.7.0-beta.18
 ```
 
-If you have the beta wheel, install its Eufy extra with
-`python -m pip install --find-links ./wheels 'protect-camera-bridge[eufy]==1.0.0b1'`
+If you have the bridge and Eufy wheels for 1.0 beta 2 or later in `wheels/`,
+run `python -m pip install --find-links ./wheels protect-camera-input-eufy`
 in place of the source install above.
 
 Use the resulting SDK entry point,

@@ -25,7 +25,7 @@ from urllib.parse import urlsplit
 
 from unifi.cams.base import UnifiCamBase
 
-SDK_SCRIPTS = Path(__file__).resolve().with_suffix("")
+SDK_SCRIPTS = Path(__file__).resolve().with_name("sdk")
 CLOCK = 90000
 TIME_BASE = Fraction(1, CLOCK)
 FRAME = struct.Struct("!BQI")
@@ -145,7 +145,8 @@ class EufyCam(UnifiCamBase):
             }
 
         if (
-            args.eufy_floodlight_click_to_adopt or args.eufy_floodlight_controller_cert
+            args.eufy_floodlight_click_to_adopt
+            or args.eufy_floodlight_controller_cert
             or getattr(args, "eufy_floodlight_mac", None)
             or getattr(args, "eufy_floodlight_recovery_token_file", None)
         ) and not args.eufy_floodlight_cert:
@@ -160,7 +161,9 @@ class EufyCam(UnifiCamBase):
                 controller_cert=args.eufy_floodlight_controller_cert,
                 click_to_adopt=args.eufy_floodlight_click_to_adopt,
                 mac=getattr(args, "eufy_floodlight_mac", None),
-                recovery_token_file=getattr(args, "eufy_floodlight_recovery_token_file", None),
+                recovery_token_file=getattr(
+                    args, "eufy_floodlight_recovery_token_file", None
+                ),
             )
 
         def configure_video(codec, fps, sizes):

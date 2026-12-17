@@ -5,8 +5,8 @@ import sys
 from unittest.mock import AsyncMock, Mock
 
 import pytest
+from protect_camera_input_eufy import EufyCam
 
-from unifi.cams.eufy import EufyCam
 from unifi.cams.rtsp import RTSPCam
 
 

@@ -10,9 +10,8 @@ from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
 
 import aiohttp
+import protect_camera_input_eufy as eufy
 import pytest
-
-from unifi.cams import eufy
 
 pytestmark = pytest.mark.skipif(shutil.which("node") is None, reason="requires Node.js")
 
