@@ -9,7 +9,7 @@ description = "Reolink input and RTSP controls for Protect Camera Bridge"
 license = "MIT"
 requires-python = ">=3.12.4"
 dependencies = [
-    "unifi-cam-proxy>=1.0.0b1,<2",
+    "protect-camera-bridge>=1.0.0b1,<2",
     "aiohttp",
     "reolinkapi>=0.4.1",
     "reolink-aio==0.21.18",

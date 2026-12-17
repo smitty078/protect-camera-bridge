@@ -8,7 +8,7 @@ version = "0.1.0"
 description = "Hikvision input for Protect Camera Bridge"
 license = "MIT"
 requires-python = ">=3.12.4"
-dependencies = ["unifi-cam-proxy>=1.0.0b1,<2", "hikvisionapi>=0.3.2", "httpx", "xmltodict"]
+dependencies = ["protect-camera-bridge>=1.0.0b1,<2", "hikvisionapi>=0.3.2", "httpx", "xmltodict"]
 
 [project.entry-points."protect_camera_bridge.inputs"]
 hikvision = "protect_camera_input_hikvision:HikvisionCam"

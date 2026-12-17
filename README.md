@@ -167,7 +167,27 @@ streaming, and paired floodlight setup.
 
 ## Optional camera inputs
 
-Install the preferred input into the same Python environment as the proxy.
+The Python distribution is `protect-camera-bridge`. Run it with the
+`unifi-cam-proxy` command. Use a fresh virtual environment when switching
+from the original `unifi-cam-proxy` distribution, since both distributions
+provide that command.
+
+### Install from wheels
+
+Put the bridge wheel and the desired input wheels in the same directory.
+For 1.0 beta 1 with plain RTSP, run this from the parent of `wheels/`:
+
+```sh
+python -m pip install --find-links ./wheels 'protect-camera-bridge==1.0.0b1' protect-camera-input-rtsp
+```
+
+Replace or add input packages as needed. The other wheel names are
+`protect-camera-input-dahua`, `protect-camera-input-hikvision`,
+`protect-camera-input-reolink`, and `protect-camera-input-reolink-nvr`.
+
+### Install from a source checkout
+
+Install the desired input into the same Python environment as the bridge.
 From this checkout, run one of these commands:
 
 | Input | Install command |

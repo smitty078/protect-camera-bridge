@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 
 [project]
-name = "unifi-cam-proxy"
+name = "protect-camera-bridge"
 description = "Modular camera inputs for UniFi Protect, including native Eufy support. Based on Wouter Steegers’s reolink-unifi-protect and Keshav Varma’s original unifi-cam-proxy."
 requires-python = ">=3.12.4"
 authors = [
@@ -44,7 +44,7 @@ test = [
     "pre-commit",
     "wheel"
 ]
-all = ["unifi-cam-proxy[test]"]
+all = ["protect-camera-bridge[test]"]
 
 
 [project.scripts]
@@ -66,10 +66,6 @@ include = ["unifi", "unifi.*"]
 dependencies = {file = ["requirements.txt"]}
 readme = { file = ["README.md"] }
 version = { attr = "unifi.version.__version__" }
-
-
-[tool.distutils.bdist_wheel]
-universal = true
 
 
 [tool.pytest.ini_options]

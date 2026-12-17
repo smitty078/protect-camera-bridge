@@ -13,6 +13,10 @@ python -m pip install '.[eufy]'
 npm install --prefix "$HOME/.local/share/protect-camera-bridge/eufy-sdk" @mega-yfue/eufy-sdk@0.7.0-beta.18
 ```
 
+If you have the beta wheel, install its Eufy extra with
+`python -m pip install --find-links ./wheels 'protect-camera-bridge[eufy]==1.0.0b1'`
+in place of the source install above.
+
 Use the resulting SDK entry point,
 `$HOME/.local/share/protect-camera-bridge/eufy-sdk/node_modules/@mega-yfue/eufy-sdk/dist/index.js`,
 for `--sdk-module` and `--eufy-sdk` in the examples below.
