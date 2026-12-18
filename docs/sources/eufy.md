@@ -99,3 +99,20 @@ device endpoint, add `--eufy-floodlight-controller-cert /path/to/controller.crt`
 with the verified controller certificate. Adopt the new light in Protect and
 pair it with the camera. Keep the flags, light PEM and `--eufy-state-dir`
 across restarts. Omitting the light options leaves timed camera actions enabled.
+
+## Unified macOS worker integration
+
+The optional unified-worker integration used by the separate Eufy Camera
+package receives the SDK's compressed H.264/AAC socket directly into the
+Swift detector. VideoToolbox decodes once, supplies the original High frame
+and the scaled Low frame to detection, and encodes Low in hardware. The
+proxy receives only compressed packets. `UnifiedPublisher` exposes those
+packets both to existing local RTSP consumers and to `RecordingHandle`,
+which uses packet-copy PyAV FLV streams and the existing Protect clock
+protocol over asynchronous TCP connections. The two Low transports reuse
+the same encoded Low packets. This retains exact source timestamps for
+matching the recording to on-demand detection thumbnails.
+
+The ordinary Eufy input command and other camera inputs retain their
+existing streaming behavior. The unified worker is selected by the
+separate package launcher, which also supervises its lifecycle.
